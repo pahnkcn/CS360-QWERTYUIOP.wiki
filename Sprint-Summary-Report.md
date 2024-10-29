@@ -138,7 +138,7 @@
     * Pipeline นี้ถูกตั้งค่าให้ทำงานบน Ubuntu และ MacOS และทดสอบกับ Node.js เวอร์ชันล่าสุดและเวอร์ชันก่อนหน้า
     * Pipeline ครอบคลุมทั้ง Unit Tests และ Integration Tests ทำให้สามารถตรวจสอบคุณภาพของโค้ดและป้องกันข้อผิดพลาดได้ตั้งแต่ต้นทาง
 3. ปรับปรุง README.md ของ Repository
-    * README.md อธิบายการทดสอบร โดยมีการใช้ Jest, Supertest และ Strapi Testing Utils สำหรับการทดสอบแบบ Unit และ Integration
+    * README.md อธิบายการทดสอบ โดยมีการใช้ Jest, Supertest และ Strapi Testing Utils สำหรับการทดสอบแบบ Unit และ Integration
 4. การตั้งค่า GitHub Actions
     * ทีมได้ดำเนินการพัฒนาและปรับปรุงฟีเจอร์ใหม่ที่ถูกกำหนดไว้ใน Task backlog ซึ่งเพิ่มความสมบูรณ์และประสิทธิภาพของแอปพลิเคชัน
 5. ปรับปรุง README.md ใน repository

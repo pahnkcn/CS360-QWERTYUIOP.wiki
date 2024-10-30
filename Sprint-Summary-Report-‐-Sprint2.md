@@ -16,13 +16,13 @@
 
 1. พัฒนา Test Cases
     * Pahn, Pao: ทีมพัฒนา Test Cases ทั้งหมด 23 กรณี ครอบคลุมทั้ง Unit Tests และ Integration Tests
+        * feature 06: User registration/Login feature
+          - Unit 4 case
+          - Integration 5 case 
+        * feature 08: add restaurant feature
+          - Unit 14 case
         * ใช้เครื่องมือ Jest สำหรับ Unit Tests และ Supertest สำหรับ Integration Tests
         * Test Cases ครอบคลุมฟังก์ชันหลัก ได้แก่ การทำงานของ API (CRUD), การตรวจสอบความถูกต้องของข้อมูลนำเข้า, และการจัดการข้อผิดพลาดที่อาจเกิดขึ้นจากการทำงานของ API (CRUD), การตรวจสอบความถูกต้องของข้อมูลนำเข้า, และการจัดการข้อผิดพลาดที่อาจเกิดขึ้น
-                * feature 06: User registration/Login feature
-                    - Unit 4 case
-                    - Integration 5 case 
-                * feature 08: add restaurant feature
-                    - Unit 14 case
 
 2. การตั้งค่า GitHub Actions Workflow
     * Pahn: ทีมตั้งค่า GitHub Actions เพื่อสร้าง CI/CD Pipeline ที่ทำการทดสอบโค้ดอัตโนมัติเมื่อมีการ push หรือ pull request ไปยัง repository

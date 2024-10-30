@@ -15,7 +15,12 @@
 มีเป้าหมายในการพัฒนา Automated Testing สำหรับเว็บแอปพลิเคชันที่สร้างขึ้นจาก Sprint 1 โดยเพิ่มการทดสอบ Unit tests และ Integration tests และตั้งค่า GitHub Actions เพื่อให้เกิด Continuous Integration (CI) ในทุกครั้งที่มีการอัปเดตโค้ดใน repository นอกจากนี้ยังได้ปรับปรุงและพัฒนา 2 Features ตามที่วางแผนไว้จาก Sprint 1 เพื่อให้แอปพลิเคชันมีความสมบูรณ์ยิ่งขึ้น
 
 1. พัฒนา Test Cases
-    * ทีมพัฒนา Test Cases ทั้งหมด 9 กรณี ครอบคลุมทั้ง Unit Tests และ Integration Tests
+    * ทีมพัฒนา Test Cases ทั้งหมด 23 กรณี ครอบคลุมทั้ง Unit Tests และ Integration Tests
+        * feature 06: User registration/Login feature
+            - Unit 4 case
+            - Integration 5 case 
+        * feature 08: add restaurant feature
+            - Unit 14 case
     * ใช้เครื่องมือ Jest สำหรับ Unit Tests และ Supertest สำหรับ Integration Tests
     * Test Cases ครอบคลุมฟังก์ชันหลัก ได้แก่ การทำงานของ API (CRUD), การตรวจสอบความถูกต้องของข้อมูลนำเข้า, และการจัดการข้อผิดพลาดที่อาจเกิดขึ้นจากการทำงานของ API (CRUD), การตรวจสอบความถูกต้องของข้อมูลนำเข้า, และการจัดการข้อผิดพลาดที่อาจเกิดขึ้น
 2. การตั้งค่า GitHub Actions Workflow

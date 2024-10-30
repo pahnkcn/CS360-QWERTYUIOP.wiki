@@ -65,11 +65,11 @@
 
 ## การวิเคราะห์ปัญหาและการแก้ไข (Problem Analysis and Solutions)
     * ปัญหาการ test strapi
-        * ปัญหา: จำเป็นต้องมีการติดตั้ง dependencies เพิ่มเติมที่ตัว api เพื่อให้สามารถทำ integration test ผ่าน strapi โดยตรงได้
-        * วิธีแก้ไข: ติดตั้ง babel และทำการปรับ config
+        - ปัญหา: จำเป็นต้องมีการติดตั้ง dependencies เพิ่มเติมที่ตัว api เพื่อให้สามารถทำ integration test ผ่าน strapi โดยตรงได้
+        - วิธีแก้ไข: ติดตั้ง babel และทำการปรับ config
     * ปัญหาการทำ github action
-        * ปัญหา: ตัว project รองรับแค่การรันผ่าน node version 16.x ไม่สามารถรองรับ ver. อื่นได้ 
-        * วิธีแก้ไข: ใช้เฉพาะ node 16.x
+        - ปัญหา: ตัว project รองรับแค่การรันผ่าน node version 16.x ไม่สามารถรองรับ ver. อื่นได้ 
+        - วิธีแก้ไข: ใช้เฉพาะ node 16.x 
 
 ## การประเมินผลของทีม (Team Evaluation)
 1. การทำงานร่วมกัน:

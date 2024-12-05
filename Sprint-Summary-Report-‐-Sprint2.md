@@ -68,8 +68,34 @@
 
 ## การวิเคราะห์ปัญหาและการแก้ไข (Problem Analysis and Solutions)
 1. ปัญหาการ test strapi
-    * ปัญหา: จำเป็นต้องมีการติดตั้ง dependencies เพิ่มเติมที่ตัว api เพื่อให้สามารถทำ integration test ผ่าน strapi โดยตรงได้
+    * ปัญหา: การทำ integration test กับ Strapi โดยตรงมีความท้าทายเนื่องจาก
+       - Strapi ใช้ JavaScript รุ่นใหม่ (ES6+) ที่มี features เช่น import/export statements และ async/await
+       - Jest (test runner) ต้องการ compile code ให้เป็น CommonJS modules ก่อนรัน test
+       - ต้องจำลองสภาพแวดล้อม Strapi สำหรับ testing โดยเฉพาะ
     * วิธีแก้ไข: ติดตั้ง babel และทำการปรับ config
+       ##### 1. ติดตั้ง Dependencies
+       ```bash
+       yarn add -D @babel/core @babel/preset-env @babel/plugin-transform-runtime
+       yarn add @babel/runtime
+       ```
+
+       ##### 2. ตั้งค่า Babel Configuration
+       สร้างไฟล์ `babel.config.js`:
+       ```javascript
+       module.exports = {
+         presets: [
+           ['@babel/preset-env', {
+             targets: {
+               node: 'current'
+             }
+           }]
+         ],
+         plugins: [
+           '@babel/plugin-transform-runtime'
+         ]
+       };
+       ```
+
 2. ปัญหาการทำ github action
     * ปัญหา: ตัว project รองรับแค่การรันผ่าน node version 16.x ไม่สามารถรองรับ ver. อื่นได้ 
     * วิธีแก้ไข: ใช้เฉพาะ node 16.x 

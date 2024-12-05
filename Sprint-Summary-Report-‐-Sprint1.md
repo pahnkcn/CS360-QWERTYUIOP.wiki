@@ -87,9 +87,22 @@
 
 ## การวิเคราะห์ปัญหาและการแก้ไข (Problem Analysis and Solutions) 
 1.	ปัญหาในการ Deploy
-     - ปัญหา: ในขั้นตอนการ Deploy จำเป็นต้องกำหนด URL ของ Strapi และ Client ที่เจาะจง ไม่สามารถใช้ localhost ได้เพราะจะเกิดปัญหาภาพไม่แสดง 
-     - การแก้ไข: config ใหม่ทุกรอบที่ทำการ deploy เนื่องจาก public ip ของ aws ec2 จะเปลี่ยนทุกครั้ง
-     - Pahn : config ใหม่ทุกรอบที่ทำการ deploy
+     - ปัญหา: ในขั้นตอนการ Deploy จากการทำงานของ Next.js ที่เป็น Client-Side Rendering และ CORS (Cross-Origin Resource Sharing) policy ทำให้เกิดปัญหา เมื่อ browser ทำการ render หน้าเว็บ จะพบว่ามีการร้องขอ resources (โดยเฉพาะรูปภาพ) จาก Strapi backend แต่ Browser ไม่สามารถเข้าถึง localhost ของ server ได้ เนื่องจาก CORS policy ไม่อนุญาตให้ client (Next.js) เรียก API จาก origin ที่ต่างกัน
+     - การแก้ไข: config หลังจากทำการ deploy
+     - Pahn : แก้ไข config file ดังนี้
+#### Strapi (.env):
+```
+STRAPI_ADMIN_CLIENT_URL=http://<EC2-PUBLIC-IP>:3000
+ADMIN_JWT_SECRET=<your-secret>
+JWT_SECRET=<your-secret>
+```
+
+#### Next.js (.env.development):
+```
+NEXT_PUBLIC_API_URL=http://<EC2-PUBLIC-IP>:1337
+PREVIEW_SECRET=<your-preview-secret>
+```
+
 2.	ปัญหาในการติดตั้ง Dependencies
      - ปัญหา: ในการติดตั้ง Dependencies: ในทุกครั้งที่ติดตั้ง Dependencies จะเกิดอาการ crash ทุกรอบ จึงไม่สามารถติดตั้งได้
      - การแก้ไข: เปลี่ยนจากการใช้ t2.micro เป็น t2.medium เนื่องจากพบใน dashboard ว่า t2.micro มี cpu ไม่เพียงพอต่อการใช้งานสำหรับติดตั้ง(cpu run 100% แล้ว crash)

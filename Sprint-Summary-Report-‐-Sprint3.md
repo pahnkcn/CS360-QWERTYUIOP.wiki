@@ -51,7 +51,7 @@
 > > * การแก้ไข: Ake: เพิ่ม sleep5 วิหลังจากสร้าง instance ให้ EC2 Instance boot เสร็จก่อน
 
 > * ปัญหา CD docker images pull กับ deploy ใน EC2 Instance
-> > * ปัญหา ขั้นตอน CD docker images pull กับ deploy ใน EC2 Instance ได้แต่เปิดเข้าหน้าเว็บไม่ได้ มีปัญหาที่ docker images ของ api กับ frontend และ backend ไม่้เชื่อมต่อกัน 
+> > * ปัญหา ขั้นตอน CD docker images pull กับ deploy ใน EC2 Instance ได้แต่เปิดเข้าหน้าเว็บไม่ได้ มีปัญหาที่ docker images ของ api กับ frontend และ backend ไม่เชื่อมต่อกัน 
 > > * การแก้ไข: ยังไม่สามารถแก้ไขได้
 
 ## การประเมินผลของทีม (Team Evaluation)

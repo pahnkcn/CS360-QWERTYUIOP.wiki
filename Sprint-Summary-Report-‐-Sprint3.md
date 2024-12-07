@@ -50,9 +50,76 @@
 > > * ปัญหา เชื่อมต่อกับ EC2 Instance เชื่อมต่อไม่ได้ port 22 ไม่เปิด 
 > > * การแก้ไข: Ake: เพิ่ม sleep 5 วิ หลังจากสร้าง instance ให้ EC2 Instance boot เสร็จก่อน
 
-> * ปัญหา CD docker images pull กับ deploy ใน EC2 Instance
-> > * ปัญหา ขั้นตอน CD docker images pull กับ deploy ใน EC2 Instance ได้ แต่เปิดเข้าหน้าเว็บไม่ได้ มีปัญหาที่ docker images ของ api กับ frontend และ backend ไม่เชื่อมต่อกัน 
-> > * การแก้ไข: กำลังดำเนินการแก้ไข
+> * แก้ไขปัญหาการ Deploy Docker Images บน EC2 Instance
+> > * ปัญหาที่พบ
+> > > *ปัญหาหลัก
+> > > > * - Docker images สามารถ pull และ deploy บน EC2 Instance ได้
+> > > > * - ไม่สามารถเข้าถึงหน้าเว็บแอปพลิเคชัน
+> > > > * - การเชื่อมต่อระหว่าง API (Backend) และ Frontend ไม่ทำงาน
+
+> > > * การดำเนินการแก้ไข
+> > > > * 1. ปรับปรุงการตั้งค่า Environment Variables
+```yaml
+# ตั้งค่าตัวแปรสภาพแวดล้อมใหม่
+JWT_SECRET=${{ secrets.JWT_SECRET }}
+ADMIN_JWT_SECRET=${{ secrets.ADMIN_JWT_SECRET }}
+STRAPI_ADMIN_CLIENT_URL=http://${{ steps.create-ec2.outputs.public_ip }}:3000
+STRAPI_ADMIN_CLIENT_PREVIEW_SECRET=${{ secrets.PREVIEW_SECRET }}
+NEXT_PUBLIC_API_URL=http://${{ steps.create-ec2.outputs.public_ip }}:1337
+PREVIEW_SECRET=${{ secrets.PREVIEW_SECRET }}
+```
+
+> > > > * 2. แก้ไขการ Deploy Docker Containers
+```yaml
+# ปรับปรุงการรัน Docker container สำหรับ Frontend
+sudo docker run -itd --name foodadvisor-client \
+  -p 3000:3000 \
+  --env-file .env \
+  ${{ secrets.DOCKERHUB_USERNAME }}/foodadvisor-client:latest
+
+# เพิ่มการคัดลอก environment file และรัน development server
+sudo docker cp .env $(docker ps -q):/app/client/.env
+sudo docker exec -itd $(docker ps -q) yarn dev
+```
+
+> > > > * 3. เพิ่มการตรวจสอบสภาพแวดล้อม
+```bash
+# ตรวจสอบ API environment
+echo "Verifying API environment variables..."
+sudo docker exec foodadvisor-api printenv | grep -E "JWT_SECRET|ADMIN_JWT_SECRET|PREVIEW_SECRET"
+
+# ตรวจสอบ Client environment
+echo "Verifying Client environment variables..."
+sudo docker exec foodadvisor-client printenv | grep -E "PREVIEW_SECRET|NEXT_PUBLIC_API_URL"
+```
+
+> > > > * การปรับปรุงโครงสร้างไฟล์
+> > > > > * API Dockerfile
+> > > > > > * - เพิ่มการสร้างไดเรกทอรีสำหรับ uploads
+```dockerfile
+RUN mkdir -p public/uploads
+```
+
+> > > > > * Client Dockerfile
+> > > > > > * - ปรับปรุงโครงสร้างให้เรียบง่ายขึ้น
+> > > > > > * - ลบการตั้งค่าที่ไม่จำเป็น
+
+> > > > * ขั้นตอนการตรวจสอบ
+> > > > > * 1. **ตรวจสอบ Container Status**
+   ```bash
+   docker ps -a  # ดูสถานะของ containers ทั้งหมด
+   docker logs foodadvisor-api  # ตรวจสอบ logs ของ API
+   docker logs foodadvisor-client  # ตรวจสอบ logs ของ Client
+   ```
+
+> > > > > * 2. **ตรวจสอบการเชื่อมต่อ**
+> > > > > > * - ยืนยันการเข้าถึง API ที่ port 1337
+> > > > > > * - ยืนยันการเข้าถึง Frontend ที่ port 3000
+> > > > > > * - ตรวจสอบการเชื่อมต่อระหว่าง containers
+
+> > > > > * 3. **ตรวจสอบ Environment Variables**
+> > > > > > * - ยืนยันการตั้งค่า environment ถูกต้องทั้งใน API และ Client
+> > > > > > * - ตรวจสอบ URL และ port configurations
 
 ## การประเมินผลของทีม (Team Evaluation)
 ใน Sprint 3 นี้ สมาชิกในทีมได้แบ่งหน้าที่และรับผิดชอบตามจุดแข็งของแต่ละคนได้อย่างมีประสิทธิภาพ โดยสามารถสรุปการประเมินผลการทำงานของทีมได้ดังนี้:

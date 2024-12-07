@@ -9,6 +9,3 @@
 
 # Term Project Report Submission
 [Project Report Submission](https://tuipied-my.sharepoint.com/:w:/g/personal/kanchanop_bua_dome_tu_ac_th/EQkMnC4a-kdMo-hjd6ZeMcQBRBi_2AWM3huu1-QYPEF1Mw?e=OchauV)
-
-# Term Project Peer Review Form
-[Peer Review document](https://tuipied-my.sharepoint.com/:w:/g/personal/thantawan_chi_dome_tu_ac_th/EeVfaGsfWMdFp1897nYPookBd9UWO7PQLeWEdXd5BzvLCA?e=rjkX9g)
